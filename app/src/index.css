@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 24 75% 41%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 98%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 30 60% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 24 75% 41%;
+    --radius: 0.5rem;
+    
+    /* Custom Forge Colors */
+    --forge-dark: #1e1e1e;
+    --forge-black: #121212;
+    --forge-accent: #b85c1a;
+    --forge-glow: #c97e3a;
+    --forge-light: #f9f9f9;
+    --forge-spark: #ff6b35;
+    
+    /* Animation Easings */
+    --ease-metal: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spark: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-forge: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-heat: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Oswald', sans-serif;
+  }
+  
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .text-forge-dark {
+    color: var(--forge-dark);
+  }
+  
+  .text-forge-accent {
+    color: var(--forge-accent);
+  }
+  
+  .bg-forge-dark {
+    background-color: var(--forge-dark);
+  }
+  
+  .bg-forge-accent {
+    background-color: var(--forge-accent);
+  }
+  
+  .bg-forge-light {
+    background-color: var(--forge-light);
+  }
+  
+  .border-forge-accent {
+    border-color: var(--forge-accent);
+  }
+  
+  /* Glow Effect */
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(184, 92, 26, 0.4);
+  }
+  
+  .glow-accent-strong {
+    box-shadow: 0 0 40px rgba(184, 92, 26, 0.6);
+  }
+  
+  /* Animation Classes */
+  .animate-fade-in {
+    animation: fadeIn 0.6s var(--ease-metal) forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s var(--ease-metal) forwards;
+  }
+  
+  .animate-slide-right {
+    animation: slideRight 0.6s var(--ease-metal) forwards;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s var(--ease-spark) forwards;
+  }
+  
+  .animate-glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  
+  /* Clip Path Animation */
+  .clip-reveal {
+    clip-path: inset(0 100% 0 0);
+  }
+  
+  .clip-reveal-active {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.8s var(--ease-forge);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(184, 92, 26, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(184, 92, 26, 0.7);
+  }
+}
+
+@keyframes underlineGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--forge-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--forge-accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forge-glow);
+}
